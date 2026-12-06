@@ -1,0 +1,27 @@
+name: Publish validated C153 source
+'on':
+  push:
+    branches: [stage-validated-source]
+    paths: [.github/workflows/import-validated-source.yml]
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'VanGogh7777/c153-lean'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: main
+      - name: Verify and publish the staged source
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin "$GITHUB_SHA"
+          source_archive="$RUNNER_TEMP/validated-source.tar.gz"
+          git show "$GITHUB_SHA:validated-source.tar.gz" > "$source_archive"
+          printf '%s  %s\n' 'b259f21e0ba2db7530d799dbe11e8c89e0d101c9d44e781d8b29c8c469053e49' "$source_archive" | sha256sum --check
+          tar -xzf "$source_archive"
+          git add --all
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Publish validated C153 proof source and manuscript'
+          git push origin HEAD:refs/heads/main
