@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "C153.Memory.noisy_shift_explicit_finite_floor",
+    "C153.Memory.noisy_shift_certificate_asymptotics",
+    "C153.Memory.minimum_phases_memory_lower_bound",
+    "C153.PreparedRing.prepared_autonomous_ring_endpoint"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "enable_nanoda": true
+}

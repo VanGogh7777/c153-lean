@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "C153.GeneralAlgebraicity.probability_target_local_algebraicity",
+    "C153.GeneralFullFloor.positive_fourier_floor_of_circle_winding",
+    "C153.GeneralTV.positive_tv_floor_of_circle_winding"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "enable_nanoda": true
+}

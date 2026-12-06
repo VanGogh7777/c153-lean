@@ -1,0 +1,59 @@
+version: v0.4
+project:
+  name: Quantitative memory bounds for the autonomous noisy shift
+  description: >-
+    A finite explicit total-variation witness for arbitrary fixed-range Markov generators,
+    its logarithmic least-memory consequence, and an exact uniformly accurate prepared-ring
+    construction for the same noisy-shift target.
+  authors:
+  - name: Mark Gladden
+  responsible_maintainers:
+  - name: Mark Gladden
+    github: VanGogh7777
+  license: Apache-2.0
+classification:
+  arxiv: [math.PR]
+  msc2020: [60J27, 60E05, 60E10]
+sources:
+- title: 'Finite hidden memory in autonomous Markov simulation: topological obstructions and approximation bounds'
+  authors:
+  - name: Mark Gladden
+  type: preprint
+  relationship: formalizes
+  location: C153 v0.11, §§4.1–4.2 pp. 3–4, Theorems 2–3, and Appendices A and E
+  note: The exact manuscript is included as paper/c153_manuscript_v0_11_finaldraft.pdf.
+status:
+  scope: >-
+    At fixed positive jump range and noise, the finite witness and least-state bound
+    allow arbitrary finite rates and arbitrary preparation. The range-one prepared ring
+    has the exact stated rates and deterministic center and attains the printed one-time
+    error bound for all positive integer times. Both bounds use actual endpoint PMFs.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    framework: AbPh research and Codex proof development
+    tool_setup: Lean 4.36.0 and pinned Mathlib
+review:
+  status: agent-reviewed
+  notes: The types preserve the literal Appendix A certificate, the physical least-state problem and the prepared ring.
+alignment:
+  statements:
+  - source: C153 v0.11, Theorem 2 Eq. (10) finite floor and Appendix A Eq. (A2)
+    lean: C153.Memory.noisy_shift_explicit_finite_floor
+    module: Solution
+    status: proved
+  - source: C153 v0.11, Theorem 2 Eq. (10) logarithmic expansion and Appendix A.4
+    lean: C153.Memory.noisy_shift_certificate_asymptotics
+    module: Solution
+    status: proved
+  - source: C153 v0.11, Theorem 2 Eq. (11) and Appendix A.4
+    lean: C153.Memory.minimum_phases_memory_lower_bound
+    module: Solution
+    status: proved
+  - source: C153 v0.11, Theorem 3 Eq. (12)
+    lean: C153.PreparedRing.prepared_autonomous_ring_endpoint
+    module: Solution
+    status: proved

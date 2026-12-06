@@ -1,0 +1,27 @@
+name = "C153Quantitative"
+version = "0.1.0"
+defaultTargets = ["Solution"]
+moreLeanArgs = ["-j2", "-M8192", "-D", "Elab.async=false"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "C153Proofs"
+roots = ["C153QuantitativeEndpoints", "C153MinimumMemory", "C153PhysicalMemory", "FiniteTVWitness", "WitnessEnumeration", "ShiftedLaurent", "PhysicalWitness", "QuantitativeAlias", "LeanPool.FixedTargetFourierLimits.AliasScalar", "LeanPool.FixedTargetFourierLimits.LocalTargetLog", "LeanPool.FixedTargetFourierLimits.QuotientSector", "LeanPool.FixedTargetFourierLimits.CyclicQuotient", "LeanPool.FixedTargetFourierLimits.FiniteSampleCH", "LeanPool.FixedTargetFourierLimits.GeneratorSector", "LeanPool.FixedTargetFourierLimits.FlowSector", "LeanPool.FixedTargetFourierLimits.FlowCycles", "LeanPool.FixedTargetFourierLimits.CycleEnergy", "LeanPool.FixedTargetFourierLimits.Cemetery", "NormalizedWitness", "LeanPool.FixedTargetFourierLimits.FiniteSampleResidual", "ExpRootMultiset", "LeanPool.FixedTargetFourierLimits.ExpSpectralMapping", "LeanPool.FixedTargetFourierLimits.PhysicalSpectralBound", "LeanPool.FixedTargetFourierLimits.FourierTV", "LeanPool.FixedTargetFourierLimits.PMFFourierRecursion", "LeanPool.FixedTargetFourierLimits.EndpointFourierJoin", "LeanPool.FixedTargetFourierLimits.PhysicalEndpointLaw", "LeanPool.FixedTargetFourierLimits.NoisyTargetPMF", "LeanPool.FixedTargetFourierLimits.PhysicalTimeK", "LeanPool.FixedTargetFourierLimits.LaurentSupport", "C153FiniteInterpolation", "ConfluentEstimate", "ConfluentStirling", "ConfluentNorm", "ConfluentDual", "ConfluentSpacing", "ConfluentSampling", "ConfluentFourier", "C153MemoryProducts", "C153MemoryCertificateAsymptotics", "C153MemoryInversion", "C153ClockMemoryUpper", "C153PreparedClockBound", "C153ClockMoments", "C153RoundedBias", "C153PoissonAsymmetry", "C153PoissonRounding", "C153RoundedSecondMoment", "C153NearestInteger", "C153PreparedRingSmoothingLink", "C153PreparedRingMixture", "C153PreparedRingLaw", "C153PreparedRing", "C153PoissonSmoothing", "C153IntegerSmoothing", "C153PMFMoments"]
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "Audit"

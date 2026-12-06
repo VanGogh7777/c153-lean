@@ -1,0 +1,61 @@
+version: v0.4
+project:
+  name: Laurent algebraicity and total variation obstruction for fixed Markov targets
+  description: >-
+    Fixed finite-range autonomous marked Markov models satisfy a local Laurent obstruction.
+    A nonzero-winding analytic integer probability target forces a positive first-sample
+    error floor in Fourier discrepancy and in total variation of the actual endpoint laws.
+  authors:
+  - name: Mark Gladden
+  responsible_maintainers:
+  - name: Mark Gladden
+    github: VanGogh7777
+  license: Apache-2.0
+classification:
+  arxiv: [math.PR]
+  msc2020: [60J27, 60E05, 60E10]
+sources:
+- title: 'Finite hidden memory in autonomous Markov simulation: topological obstructions and approximation bounds'
+  authors:
+  - name: Mark Gladden
+  type: preprint
+  relationship: formalizes
+  location: C153 v0.11, §3 pp. 2–3, Theorem 1 and Corollary 1, and Eq. (2) on p. 2
+  note: The exact manuscript is included as paper/c153_manuscript_v0_11_finaldraft.pdf. The joined TV consequence formalizes the transfer left open in the formalization account of §7.
+- title: Embeddable Markov Matrices
+  authors:
+  - name: E. B. Davies
+  id: https://doi.org/10.1214/EJP.v15-733
+  relationship: background
+  note: The generator spectral sector excludes aliased logarithms of a nearby observed endpoint.
+status:
+  scope: >-
+    The fixed-target winding result uses a nonvanishing analytic probability characteristic function,
+    arbitrary finite rates and arbitrary preparation at fixed hidden count and spatial range.
+    The total-variation conclusion is for integer-time one-time displacement laws compared with the
+    actual convolution powers of the target law. Quantitative rates require additional estimates.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    framework: AbPh research and Codex proof development
+    tool_setup: Lean 4.36.0 and pinned Mathlib
+review:
+  status: agent-reviewed
+  notes: The scope is the exact local Laurent relation and the fixed-target Fourier and probability-law conclusions.
+alignment:
+  statements:
+  - source: C153 v0.11, §3 p. 2, Theorem 1
+    lean: C153.GeneralAlgebraicity.probability_target_local_algebraicity
+    module: Solution
+    status: proved
+  - source: C153 v0.11, §3 pp. 2–3, Corollary 1
+    lean: C153.GeneralFullFloor.positive_fourier_floor_of_circle_winding
+    module: Solution
+    status: proved
+  - source: C153 v0.11, §3 pp. 2–3, Corollary 1 with the Fourier to TV inequality on p. 2
+    lean: C153.GeneralTV.positive_tv_floor_of_circle_winding
+    module: Solution
+    status: proved
