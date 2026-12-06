@@ -3,8 +3,9 @@ project:
   name: Laurent algebraicity and total variation obstruction for fixed Markov targets
   description: >-
     Fixed finite-range autonomous marked Markov models satisfy a local Laurent obstruction.
-    A nonzero-winding analytic integer probability target forces a positive first-sample
-    error floor in Fourier discrepancy and in total variation of the actual endpoint laws.
+    For fixed hidden-state count q and spatial range, a nonvanishing analytic integer probability
+    target with nonzero winding forces a positive error floor among the first q samples, both in
+    Fourier discrepancy and in total variation of the actual endpoint laws.
   authors:
   - name: Mark Gladden
   responsible_maintainers:
