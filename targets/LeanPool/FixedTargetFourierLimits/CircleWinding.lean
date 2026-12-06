@@ -25,21 +25,35 @@ local instance : Fact (0 < 2 * Real.pi) := ⟨Real.two_pi_pos⟩
 theorem exp_circuit_norm (x : ℝ) : ‖Complex.exp (circuit x)‖ = 1 := by
   simp [Complex.norm_exp, circuit, period, Complex.mul_re, Complex.mul_im]
 
-/-- The phase loop uses only the target's values and continuity on the unit
-circle. It is independent of every analytic annulus and logarithmic lift. -/
+/-- The normalized target has phase zero at the start of the unit-circle circuit. -/
+theorem circleLoop_source (T : ℂ → ℂ) (hT1 : T 1 = 1) :
+    (Complex.arg (T (Complex.exp (circuit ((0 : I) : ℝ)))) : Real.Angle) = 0 := by
+  simp [circuit, hT1]
+
+/-- The normalized target has phase zero at the end of the unit-circle circuit. -/
+theorem circleLoop_target (T : ℂ → ℂ) (hT1 : T 1 = 1) :
+    (Complex.arg (T (Complex.exp (circuit ((1 : I) : ℝ)))) : Real.Angle) = 0 := by
+  simp [circuit, exp_period, hT1]
+
+/-- Along the unit-circle circuit the nonzero target has a continuous phase in `Real.Angle`. -/
+theorem circleLoop_continuous (T : ℂ → ℂ) (hTc : ContinuousOn T {z : ℂ | ‖z‖ = 1})
+    (hT0 : ∀ z : ℂ, ‖z‖ = 1 → T z ≠ 0) :
+    Continuous (fun t : I => (Complex.arg (T (Complex.exp (circuit (t : ℝ)))) : Real.Angle)) := by
+  have htc : Continuous (fun t : I => T (Complex.exp (circuit (t : ℝ)))) :=
+    hTc.comp_continuous (by fun_prop) (fun t => exp_circuit_norm _)
+  apply continuous_iff_continuousAt.mpr
+  intro t
+  exact (Complex.continuousAt_arg_coe_angle (hT0 _ (exp_circuit_norm (t : ℝ)))).comp
+    (f := fun t : I => T (Complex.exp (circuit (t : ℝ)))) htc.continuousAt
+
+/-- The phase loop uses the target's values and continuity on the unit circle. -/
 def circleLoop (T : ℂ → ℂ) (hTc : ContinuousOn T {z : ℂ | ‖z‖ = 1})
     (hT0 : ∀ z : ℂ, ‖z‖ = 1 → T z ≠ 0) (hT1 : T 1 = 1) :
     Path (0 : Real.Angle) 0 where
   toFun t := (Complex.arg (T (Complex.exp (circuit (t : ℝ)))) : Real.Angle)
-  source' := by simp [circuit, hT1]
-  target' := by simp [circuit, exp_period, hT1]
-  continuous_toFun := by
-    have htc : Continuous (fun t : I => T (Complex.exp (circuit (t : ℝ)))) :=
-      hTc.comp_continuous (by fun_prop) (fun t => exp_circuit_norm _)
-    apply continuous_iff_continuousAt.mpr
-    intro t
-    exact (Complex.continuousAt_arg_coe_angle (hT0 _ (exp_circuit_norm (t : ℝ)))).comp
-      (f := fun t : I => T (Complex.exp (circuit (t : ℝ)))) htc.continuousAt
+  source' := circleLoop_source T hT1
+  target' := circleLoop_target T hT1
+  continuous_toFun := circleLoop_continuous T hTc hT0
 
 /-- The positivity witness for the period of the circle used in the winding number. -/
 local instance positiveCirclePeriodFact : Fact (0 < 2 * Real.pi) := ⟨Real.two_pi_pos⟩
