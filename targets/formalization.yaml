@@ -13,7 +13,10 @@ project:
   license: Apache-2.0
 classification:
   arxiv: [math.PR]
-  msc2020: [60J27, 60E05, 60E10]
+  msc2020:
+    - 60J27
+    - 60E05
+    - 60E10
 sources:
 - title: 'Finite hidden memory in autonomous Markov simulation: topological obstructions and approximation bounds'
   authors:
